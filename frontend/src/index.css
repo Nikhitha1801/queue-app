@@ -1,0 +1,63 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Space Grotesk", sans-serif;
+  --font-mono: "IBM Plex Mono", monospace;
+  --font-body: "Inter", sans-serif;
+
+  --color-ink: #1E2230;
+  --color-slate: #5B6472;
+  --color-board: #181C24;
+  --color-board-line: #2A3040;
+  --color-amber: #E9A23B;
+  --color-amber-dim: #B97F26;
+  --color-paper: #E9EBF0;
+  --color-paper-card: #F6F7F9;
+  --color-success: #3F8F5F;
+  --color-danger: #C1483F;
+}
+
+body {
+  font-family: var(--font-body);
+  background-color: var(--color-paper);
+  color: var(--color-ink);
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-mono {
+  font-family: var(--font-mono);
+}
+
+/* Ticket stub notch effect */
+.ticket-stub {
+  position: relative;
+}
+.ticket-stub::before,
+.ticket-stub::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 16px;
+  height: 16px;
+  background: var(--color-paper);
+  border-radius: 9999px;
+}
+.ticket-stub::before { left: -8px; }
+.ticket-stub::after { right: -8px; }
+
+@keyframes flicker {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.85; }
+}
+.led-glow {
+  animation: flicker 3s ease-in-out infinite;
+  text-shadow: 0 0 12px rgba(233, 162, 59, 0.55);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .led-glow { animation: none; }
+}
